@@ -1,0 +1,24 @@
+# Telemetry is received by COSMOS by subscribing to the META TOPIC below.
+# Bit sizes are nominal when using the JSON accessor - the KEY does the work.
+
+TELEMETRY STEERING STATUS BIG_ENDIAN "Steering emulator status"
+  META TOPIC steering/tlm
+  ACCESSOR openc3/accessors/json_accessor.py
+  APPEND_ITEM COUNTER 32 UINT "Packet counter - increments every packet"
+    KEY $.counter
+  APPEND_ITEM ANGLE 64 FLOAT "Current wheel angle"
+    KEY $.angle
+    UNITS Degrees deg
+    LIMITS DEFAULT 1 ENABLED -44.0 -40.0 40.0 44.0
+  APPEND_ITEM TARGET_ANGLE 64 FLOAT "Commanded wheel angle"
+    KEY $.target
+    UNITS Degrees deg
+  APPEND_ITEM RATE 64 FLOAT "Slew rate"
+    KEY $.rate
+    UNITS Degrees/sec deg/s
+  APPEND_ITEM LAST_ECHO 32 UINT "Echo value from the last NOOP command"
+    KEY $.echo
+  APPEND_ITEM STATE 32 UINT "Servo state"
+    KEY $.state
+    STATE IDLE 0 GREEN
+    STATE SLEWING 1 YELLOW

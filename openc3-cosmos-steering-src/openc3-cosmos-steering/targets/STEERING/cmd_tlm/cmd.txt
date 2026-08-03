@@ -1,0 +1,18 @@
+# Commands are published by COSMOS to the MQTT topic given by META TOPIC.
+# The JSON accessor means the MQTT payload is plain JSON, so you can watch it
+# with:  mosquitto_sub -h <broker> -t 'steering/#' -v
+
+COMMAND STEERING NOOP BIG_ENDIAN "Heartbeat - emulator echoes ECHO back in telemetry"
+  META TOPIC steering/cmd
+  ACCESSOR openc3/accessors/json_accessor.py
+  TEMPLATE '{"cmd":"noop","echo":0}'
+  APPEND_PARAMETER ECHO 32 UINT 0 65535 0 "Value the emulator will echo back"
+    KEY $.echo
+
+COMMAND STEERING SET_ANGLE BIG_ENDIAN "Command the steering wheel to an angle"
+  META TOPIC steering/cmd
+  ACCESSOR openc3/accessors/json_accessor.py
+  TEMPLATE '{"cmd":"set_angle","angle":0.0}'
+  APPEND_PARAMETER ANGLE 64 FLOAT -45.0 45.0 0.0 "Commanded angle"
+    KEY $.angle
+    UNITS Degrees deg

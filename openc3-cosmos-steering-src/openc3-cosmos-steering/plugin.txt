@@ -1,0 +1,15 @@
+# Minimal MQTT steering/servo emulator plugin
+#
+# mqtt_host: address of the Mosquitto broker as seen FROM THE COSMOS CONTAINERS.
+#   - broker on the COSMOS host machine  -> host.docker.internal
+#   - broker on another VM               -> that VM's IP, e.g. 192.168.1.50
+# mqtt_port: broker port (1883 = unencrypted, anonymous)
+
+VARIABLE steering_target_name STEERING
+VARIABLE mqtt_host host.docker.internal
+VARIABLE mqtt_port 1883
+
+TARGET STEERING <%= steering_target_name %>
+
+INTERFACE <%= steering_target_name %>_INT openc3/interfaces/mqtt_interface.py <%= mqtt_host %> <%= mqtt_port %>
+  MAP_TARGET <%= steering_target_name %>
