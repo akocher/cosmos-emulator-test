@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Minimal steering / servo emulator for OpenC3 COSMOS over MQTT.
 
@@ -18,14 +17,11 @@ import sys
 import threading
 import time
 
-try:
-    import paho.mqtt.client as mqtt
-except ImportError:
-    sys.exit("paho-mqtt not installed.  pip install paho-mqtt")
+import paho.mqtt.client as mqtt
 
-MAX_RATE = 30.0    # degrees/sec slew limit
+MAX_RATE = 2.0    # degrees/sec slew limit
 DEADBAND = 0.05    # degrees
-RATE_HZ = 2.0      # telemetry rate - slow on purpose so logs are readable
+RATE_HZ = 1.0      # telemetry rate - slow on purpose so logs are readable
 
 state = {
     "counter": 0,
